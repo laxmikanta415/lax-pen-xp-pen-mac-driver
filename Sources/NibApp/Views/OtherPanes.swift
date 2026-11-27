@@ -98,14 +98,16 @@ struct TabletAreaDiagram: View {
     let displays: [DisplayInfo]
 
     /// The key strip is about a fifth of the drawing area's width on the Deco 01 V2.
-    static let keyStripRatio = 0.2
+    static let keyStripRatio: CGFloat = 0.2
 
     var body: some View {
         Canvas { context, size in
-            let drawingAspect = Double(DecoV2.maxX) / Double(DecoV2.maxY)
-            let bodyAspect = drawingAspect * (1 + Self.keyStripRatio)
-            var height = size.height - 4
-            var width = height * bodyAspect
+            // All CGFloat: mixing in Double is ambiguous for older Swift compilers.
+            let tabletWidth = CGFloat(DecoV2.maxX), tabletHeight = CGFloat(DecoV2.maxY)
+            let drawingAspect: CGFloat = tabletWidth / tabletHeight
+            let bodyAspect: CGFloat = drawingAspect * (1 + Self.keyStripRatio)
+            var height: CGFloat = size.height - 4
+            var width: CGFloat = height * bodyAspect
             if width > size.width - 4 {
                 width = size.width - 4
                 height = width / bodyAspect
@@ -114,7 +116,7 @@ struct TabletAreaDiagram: View {
             context.fill(Path(roundedRect: body, cornerRadius: 10), with: .color(.secondary.opacity(0.15)))
             context.stroke(Path(roundedRect: body, cornerRadius: 10), with: .color(.secondary.opacity(0.5)))
 
-            let stripWidth = width * Self.keyStripRatio / (1 + Self.keyStripRatio)
+            let stripWidth: CGFloat = width * Self.keyStripRatio / (1 + Self.keyStripRatio)
             let drawingX = settings.leftHanded ? body.minX : body.minX + stripWidth
             let drawing = CGRect(x: drawingX, y: body.minY, width: width - stripWidth, height: height).insetBy(dx: 6, dy: 6)
             context.stroke(Path(roundedRect: drawing, cornerRadius: 4), with: .color(.secondary.opacity(0.45)),
@@ -125,18 +127,19 @@ struct TabletAreaDiagram: View {
             var area = AreaMapper(screen: screen, keepAspectRatio: settings.keepAspectRatio).tabletArea
             if settings.leftHanded {
                 // Rotated 180 degrees: the trimmed margins swap sides.
-                area.origin = CGPoint(x: Double(DecoV2.maxX) - area.maxX, y: Double(DecoV2.maxY) - area.maxY)
+                area.origin = CGPoint(x: tabletWidth - area.maxX, y: tabletHeight - area.maxY)
             }
-            let scale = drawing.width / Double(DecoV2.maxX)
+            let scale: CGFloat = drawing.width / tabletWidth
             let active = CGRect(x: drawing.minX + area.minX * scale, y: drawing.minY + area.minY * scale,
                                 width: area.width * scale, height: area.height * scale)
             context.fill(Path(roundedRect: active, cornerRadius: 4), with: .color(.accentColor.opacity(0.35)))
 
             // Express keys in two groups of four on the strip.
             let stripX = settings.leftHanded ? body.maxX - stripWidth / 2 : body.minX + stripWidth / 2
-            let diameter = min(stripWidth * 0.32, height * 0.07)
+            let diameter: CGFloat = min(stripWidth * 0.32, height * 0.07)
             for i in 0..<DecoV2.expressKeyCount {
-                let y = body.minY + height * (0.14 + Double(i) * 0.09 + (i >= 4 ? 0.06 : 0))
+                let step: CGFloat = 0.14 + CGFloat(i) * 0.09 + (i >= 4 ? 0.06 : 0)
+                let y: CGFloat = body.minY + height * step
                 context.fill(Path(ellipseIn: CGRect(x: stripX - diameter / 2, y: y - diameter / 2,
                                                     width: diameter, height: diameter)),
                              with: .color(.secondary.opacity(0.8)))

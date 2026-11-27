@@ -1,5 +1,10 @@
 # Lax Pen
 
+[![CI](https://github.com/laxmikanta415/lax-pen-xp-pen-mac-driver/actions/workflows/ci.yml/badge.svg)](https://github.com/laxmikanta415/lax-pen-xp-pen-mac-driver/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/laxmikanta415/lax-pen-xp-pen-mac-driver)](https://github.com/laxmikanta415/lax-pen-xp-pen-mac-driver/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-lightgrey)
+
 A free, open-source macOS driver and teaching toolkit for the **XP-Pen Deco 01 V2** drawing tablet.
 
 Lax Pen makes the tablet light and smooth to write with in every app, gives its 8 express keys useful jobs, and adds tools for writing on top of anything on screen, plus a notebook that keeps your pages.
@@ -53,7 +58,7 @@ Lax Pen makes the tablet light and smooth to write with in every app, gives its 
 
 ## Install
 
-1. Download `LaxPen.dmg` from the [Releases](../../releases) page, open it, and drag **Lax Pen** to **Applications**.
+1. Download `LaxPen.dmg` from the [latest release](https://github.com/laxmikanta415/lax-pen-xp-pen-mac-driver/releases/latest), open it, and drag **Lax Pen** to **Applications**.
 2. The first time, right-click Lax Pen and choose **Open**, because the app is not notarized by Apple.
    On macOS 15 or newer, use System Settings › Privacy & Security › **Open Anyway** instead.
 3. Allow **Accessibility** when asked.

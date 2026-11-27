@@ -144,7 +144,7 @@ enum SnapshotRenderer {
         strokes.append(InkStroke(id: 8, tool: .shape, paint: .solid(.green), width: 3, shape: .line,
                                  points: [p(720, 80), p(860, 230)]))
         strokes.append(InkStroke(id: 9, tool: .text, paint: .solid(board == .dark ? .white : .black), width: 30,
-                                 text: "Text boxes:\nF = m × a", points: [p(470, 500)]))
+                                 text: "F = m × a", points: [p(520, 512)]))
         strokes.append(InkStroke(id: 10, tool: .text, paint: gradients["Sunset"]!, width: 40,
                                  text: "Gradient text", points: [p(60, 120)]))
         canvas.show(strokes)
